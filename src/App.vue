@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
 import ThemePicker from './components/ThemePicker.vue'
+import IcpFooter from './components/IcpFooter.vue'
 import { appState } from './composables/usePersistentState'
 
 watchEffect(() => {
@@ -31,6 +32,6 @@ watchEffect(() => {
       <RouterView />
     </main>
 
-    <footer class="app-footer">让每一刻，都清晰可见</footer>
+    <IcpFooter />
   </div>
 </template>
