@@ -19,7 +19,6 @@ pnpm-debug.log*
 .temp
 *.tsbuildinfo
 
-# Lock files (use package.json engines for version control instead)
-package-lock.json
+# npm lock file must be committed so Docker and CI can use reproducible `npm ci` installs.
 pnpm-lock.yaml
 yarn.lock
