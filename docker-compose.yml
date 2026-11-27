@@ -1,0 +1,17 @@
+services:
+  time-front:
+    image: time-front:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      # 按实际部署修改宿主机端口；容器内端口保持 80。
+      - "8080:80"
+    environment:
+      # 工信部备案沿用现有配置，请填写当前网站的实际备案号。
+      ICP_FOOTER_VISIBLE: "true"
+      ICP_TEXT: ""
+      ICP_URL: "https://beian.miit.gov.cn/"
+      # 公安备案独立配置：关闭开关或文字留空时，同时隐藏警徽和文字。
+      PSB_FOOTER_VISIBLE: "true"
+      PSB_TEXT: "公安备案测试"
+      PSB_URL: "https://beian.mps.gov.cn/#/query/webSearch"

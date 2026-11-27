@@ -25,7 +25,10 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # 运行时配置，可通过 docker run -e 或 docker-compose environment 覆盖。
 ENV ICP_FOOTER_VISIBLE=true \
     ICP_TEXT= \
-    ICP_URL=https://beian.miit.gov.cn/
+    ICP_URL=https://beian.miit.gov.cn/ \
+    PSB_FOOTER_VISIBLE=true \
+    PSB_TEXT= \
+    PSB_URL=https://beian.mps.gov.cn/#/query/webSearch
 
 # 生成 Nginx 配置：支持 Vue Router history 路由、静态资源缓存及健康检查。
 RUN printf '%s\n' \
@@ -81,12 +84,18 @@ RUN printf '%s\n' \
 'ICP_FOOTER_VISIBLE_JS=$(escape_js "${ICP_FOOTER_VISIBLE:-true}")' \
 'ICP_TEXT_JS=$(escape_js "${ICP_TEXT:-}")' \
 'ICP_URL_JS=$(escape_js "${ICP_URL:-https://beian.miit.gov.cn/}")' \
+'PSB_FOOTER_VISIBLE_JS=$(escape_js "${PSB_FOOTER_VISIBLE:-true}")' \
+'PSB_TEXT_JS=$(escape_js "${PSB_TEXT:-}")' \
+'PSB_URL_JS=$(escape_js "${PSB_URL:-https://beian.mps.gov.cn/#/query/webSearch}")' \
 '' \
 'cat > /usr/share/nginx/html/config.js <<EOF' \
 'window.__APP_CONFIG__ = {' \
 '  ICP_FOOTER_VISIBLE: "${ICP_FOOTER_VISIBLE_JS}",' \
 '  ICP_TEXT: "${ICP_TEXT_JS}",' \
-'  ICP_URL: "${ICP_URL_JS}"' \
+'  ICP_URL: "${ICP_URL_JS}",' \
+'  PSB_FOOTER_VISIBLE: "${PSB_FOOTER_VISIBLE_JS}",' \
+'  PSB_TEXT: "${PSB_TEXT_JS}",' \
+'  PSB_URL: "${PSB_URL_JS}"' \
 '};' \
 'EOF' \
 > /docker-entrypoint.d/40-generate-runtime-config.sh \
