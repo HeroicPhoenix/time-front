@@ -13,5 +13,5 @@ services:
       ICP_URL: "https://beian.miit.gov.cn/"
       # 公安备案独立配置：关闭开关或文字留空时，同时隐藏警徽和文字。
       PSB_FOOTER_VISIBLE: "true"
-      PSB_TEXT: "公安备案测试"
+      PSB_TEXT: ""
       PSB_URL: "https://beian.mps.gov.cn/#/query/webSearch"

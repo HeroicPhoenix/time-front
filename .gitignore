@@ -19,6 +19,23 @@ pnpm-debug.log*
 .temp
 *.tsbuildinfo
 
+# Local deployment settings and credentials
+.env
+.env.*
+!.env.example
+compose.private.yml
+compose.private.yaml
+docker-compose.private.yml
+docker-compose.private.yaml
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
 # npm lock file must be committed so Docker and CI can use reproducible `npm ci` installs.
 pnpm-lock.yaml
 yarn.lock

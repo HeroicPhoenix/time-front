@@ -9,7 +9,7 @@ ICP_FOOTER_VISIBLE: "true"
 ICP_TEXT: "" # 填写当前网站原有的工信部备案号
 ICP_URL: "https://beian.miit.gov.cn/"
 PSB_FOOTER_VISIBLE: "true"
-PSB_TEXT: "公安备案测试"
+PSB_TEXT: "" # 填写当前网站自己的公安备案号
 PSB_URL: "https://beian.mps.gov.cn/#/query/webSearch"
 ```
 
@@ -18,3 +18,15 @@ PSB_URL: "https://beian.mps.gov.cn/#/query/webSearch"
 首次启用本次功能需要构建包含新代码的镜像，例如本地执行 `docker compose up -d --build`。已有部署可将上述环境变量合并到现有 Compose，保留自己的镜像地址、端口等设置。
 
 使用新镜像后，仅修改备案配置不需要重新构建前端，执行 `docker compose up -d --force-recreate` 并刷新页面即可。单独 `restart` 不会应用 Compose 中新的环境变量。本地开发使用 `public/config.js`（默认备案文字留空），运行 `npm run dev`。
+
+## 镜像源与私有部署配置
+
+Dockerfile 默认使用官方 Node.js 和 Nginx 镜像。需要使用自己的镜像源时，可传入 `NODE_IMAGE`、`NGINX_IMAGE` 两个构建参数；不会改变应用的配置方式和容器端口。
+
+个人备案号、部署域名、镜像仓库地址和凭证请放在本地 `compose.private.yml` 或 `.env` 中，再通过 Compose 合并使用，例如 `docker compose -f docker-compose.yml -f compose.private.yml up -d`。这些文件已加入 Git 忽略规则，不应提交。已有服务器继续使用自己的 Compose 配置即可。
+
+## 开源协议
+
+本项目原创代码使用 [Apache License 2.0](LICENSE)。
+
+第三方依赖保留各自的许可证；公安备案标识的来源见 [资源说明](src/assets/psb-badge.source.md)，不作为本项目原创素材重新授权。部署者应填写自己的备案信息。
