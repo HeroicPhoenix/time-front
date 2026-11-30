@@ -21,9 +21,9 @@ PSB_URL: "https://beian.mps.gov.cn/#/query/webSearch"
 
 ## 镜像源与私有部署配置
 
-Dockerfile 默认使用官方 Node.js 和 Nginx 镜像。需要使用自己的镜像源时，可传入 `NODE_IMAGE`、`NGINX_IMAGE` 两个构建参数；不会改变应用的配置方式和容器端口。
+Dockerfile 保留原有 ACR 中的 Node.js 24.14-alpine 和 Nginx 1.28.2-alpine 基础镜像，以及原有多阶段构建、npm 镜像源、启动脚本和容器端口。ACR 继续从 GitHub 按该 Dockerfile 构建，无需新增构建参数或更换构建方式。为兼容该流程，Dockerfile 中保留这两个基础镜像仓库地址；地址本身不包含访问凭证，如需拉取认证，应在构建平台配置。
 
-个人备案号、部署域名、镜像仓库地址和凭证请放在本地 `compose.private.yml` 或 `.env` 中，再通过 Compose 合并使用，例如 `docker compose -f docker-compose.yml -f compose.private.yml up -d`。这些文件已加入 Git 忽略规则，不应提交。已有服务器继续使用自己的 Compose 配置即可。
+个人备案号、网站部署域名、成品镜像地址和部署参数请放在本地 `compose.private.yml` 中，再通过 Compose 合并使用，例如 `docker compose -f docker-compose.yml -f compose.private.yml up -d`。该文件以及 `.env`、密钥文件已加入 Git 和 Docker 忽略规则，不应提交；认证凭证应由本地或构建平台安全保存。已有服务器继续使用自己的 Compose 配置即可。
 
 ## 开源协议
 

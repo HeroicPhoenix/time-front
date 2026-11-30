@@ -1,13 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# 可通过构建参数指定自有镜像源；默认使用同版本官方镜像。
-ARG NODE_IMAGE=node:24.14-alpine
-ARG NGINX_IMAGE=nginx:1.28.2-alpine
-
 # ================================
 # 第一阶段：构建 Vue 项目
 # ================================
-FROM ${NODE_IMAGE} AS builder
+FROM crpi-v2fmzydhnzmlpzjc.cn-shanghai.personal.cr.aliyuncs.com/machenkai/node:24.14-alpine AS builder
 
 WORKDIR /app
 
@@ -21,7 +17,7 @@ RUN npm run build
 # ================================
 # 第二阶段：Nginx 静态服务
 # ================================
-FROM ${NGINX_IMAGE}
+FROM crpi-v2fmzydhnzmlpzjc.cn-shanghai.personal.cr.aliyuncs.com/machenkai/nginx:1.28.2-alpine
 
 RUN rm -rf /usr/share/nginx/html/*
 COPY --from=builder /app/dist /usr/share/nginx/html
